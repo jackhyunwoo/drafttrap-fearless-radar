@@ -8,6 +8,8 @@ it predicts an opponent's **next Fearless-draft ban/pick**, flags **trap picks**
 Built for **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — Category 2 (LoL): **Macro Scouting & Draft Management System** — by **HW Dev** (solo).
 Also submitted to the bonus prize **Best AI-Powered Workflow Story** (see [`AI_SHOWCASE.md`](AI_SHOWCASE.md)).
 
+**▶ Live demo (GitHub Pages):** <https://jackhyunwoo.github.io/drafttrap-fearless-radar/> — the full simulator runs in the browser with the bundled knowledge pack, no install or keys needed.
+
 ![DraftTrap simulator](docs/screenshots/01_simulator_initial.jpg)
 
 ---
