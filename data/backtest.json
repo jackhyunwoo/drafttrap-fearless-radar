@@ -1,0 +1,36 @@
+{
+ "cutoff": "2026-01-01",
+ "test_games": 275,
+ "test_games_total": 439,
+ "skipped_games_unknown_team": 164,
+ "pick": {
+  "n": 2750,
+  "top1_count": 160,
+  "top3_count": 472,
+  "top1": 0.0582,
+  "top3": 0.1716
+ },
+ "ban": {
+  "n": 2750,
+  "top1_count": 128,
+  "top3_count": 359,
+  "top1": 0.0465,
+  "top3": 0.1305
+ },
+ "baseline": {
+  "pick_top1": 0.0396,
+  "pick_top3": 0.088,
+  "ban_top1": 0.0847,
+  "ban_top3": 0.1415
+ },
+ "winprob_brier": 0.2522,
+ "note": "Train profile = the 1,473 games before 2026-01-01; test = the 2026 LCS/LEC games (275 games scored, 164 skipped because a team did not exist in the 2025 profile). Counted on PICK slots only; bans reported separately. Baseline ranks the same legal candidate pool by league-wide presence.",
+ "top1": 0.0582,
+ "top3": 0.1716,
+ "top1_count": 160,
+ "top3_count": 472,
+ "total": 2750,
+ "baseline_top3": 0.088,
+ "baseline_top1": 0.0396,
+ "series": 124
+}
