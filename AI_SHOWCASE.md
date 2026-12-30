@@ -7,7 +7,7 @@
 
 ## TL;DR
 
-DraftTrap — a Fearless-draft prediction and counter-pick assistant for League of Legends coaches — was designed, engineered, validated and documented in a single AI-assisted build session. A solo developer worked with an **autonomous AI coding agent** (in a terminal workspace) as the builder, and with **JetBrains PyCharm + Junie / Air** as the review and steering environment. The interesting part is not that AI wrote code — it is the **workflow that kept the AI honest**: every claim had to survive an automated, reproducible check against real GRID data.
+DraftTrap — a Fearless-draft prediction and counter-pick assistant for League of Legends coaches — was designed, engineered, validated and documented in a single AI-assisted build session. A solo developer worked with an **autonomous AI coding agent** (in a terminal workspace) as the builder, and prepared **JetBrains PyCharm + Junie / Air** as the review and steering environment (project config + Junie guidelines are in the repo; what was actually verified in JetBrains Air and Junie is recorded in §6). The interesting part is not that AI wrote code — it is the **workflow that kept the AI honest**: every claim had to survive an automated, reproducible check against real GRID data.
 
 | What | Without AI (manual) | With the AI workflow (actual) |
 |---|---|---|
@@ -65,6 +65,12 @@ Every change was checked by the AI through `scripts/qa.py` (Playwright): load th
   * *"Check the README numbers against `web/data/pack.json` and `web/data/backtest.json`; flag any number that is not reproducible."*
 * The project is deliberately **small enough for a coding agent to hold in context** (pure JS engine ≈ 500 lines, Python pipeline ≈ 800 lines) so that Junie/Air can make changes and verify them with the same `scripts/qa.py` + `scripts/backtest.py` loop.
 
+#### What was actually verified with JetBrains on 2026-12-30
+
+* **JetBrains Account + Air web sign-in (done).** Signed in to `https://air.jetbrains.cloud` with the GitHub account `jackhyunwoo` (JetBrains Account → Continue with GitHub), creating the JetBrains Account, and connected the repository through the GitHub App **JetBrains Air** scoped to the single repository `jackhyunwoo/drafttrap-fearless-radar` (Settings → VCS Providers: "Connected as jackhyunwoo with access to jackhyunwoo orgs"; `docs/screenshots/10_jetbrains_air_repo_connected.png`, `11_jetbrains_air_github_connected.png`). Air created the environment `drafttrap-fearless-radar`; the New Task screen shows the repository and `main` branch selected.
+* **Air cloud task with Junie (not run — blocked by licence on a free account).** In Air web the agent picker returned "Failed to load agents" (`api.jetbrains.cloud/agent-spawner/agents` → HTTP 403) and the quota / credit panels failed to load. The JetBrains Account shows "No Available Licenses" and JetBrains AI Settings offers only the paid AI Pro / AI Ultimate purchase. Per the Air documentation (Get access to Air, updated 2026-12-22), cloud tasks and automations for an individual user require JetBrains AI Pro, AI Ultimate, All Products Pack or dotUltimate; "JetBrains AI Free" is not included. Junie Lite is free with any JetBrains account but is offered in "JetBrains Air in your IDE" and in Junie CLI, not in Air cloud web runs. Screenshot: `docs/screenshots/12_jetbrains_air_agent_unavailable_free_plan.png`.
+* **Junie CLI 26.12.2 (build 4327.12) — installed; sign-in could not be completed in the build sandbox.** Installed from the official installer in the Linux build sandbox and reached its sign-in screen ("Continue with JetBrains AI (individual, free tier included)"). Its sign-in is an OAuth flow that returns to a browser on the same machine (loopback callback), or shows an authorization code to paste into the live CLI session. This build sandbox runs every tool step in a fresh process namespace (a background CLI process is killed when the step ends), and its headless browser cannot sign in to the JetBrains Account (the account was created through GitHub and offers no email sign-in without setting a new password). No Junie task was therefore executed here and no Junie output is claimed. The review prompts in `.junie/guidelines.md` remain ready to run in one step in a JetBrains IDE with the Air plugin and Junie Lite (free) on the entrant's machine.
+
 ### 7. Documentation as a build artefact
 
 Every number in the README and `METHODOLOGY.md` is emitted by `build_pack.py` / `backtest.py`; the devpost text and the 2-minute video storyboard were generated from the same measured facts, so the pitch cannot drift from the product.
@@ -80,7 +86,7 @@ Every number in the README and `METHODOLOGY.md` is emitted by `build_pack.py` / 
 
 ## What didn't
 
-* A 4 GB sandbox could not finish a full PyCharm headless inspection (JVM OOM), so IDE-level review and the Junie session were moved to the entrant's workstation — the `.idea` run configurations and `.junie` guidelines were prepared here so that session is a five-minute check.
+* A 4 GB sandbox could not finish a full PyCharm headless inspection (JVM OOM), so IDE-level review and the Junie session were moved to the entrant's workstation — the `.idea` run configurations and `.junie` guidelines were prepared here so that session is a five-minute check. On 2026-12-30 the JetBrains Account + Air web sign-in and the GitHub connection of `jackhyunwoo/drafttrap-fearless-radar` were completed, but Air cloud tasks need a paid JetBrains AI licence (individual free accounts are not included) and the Junie CLI could not finish its OAuth sign-in inside the step-sandbox — so no Junie review run exists in this repository yet.
 * First-pass likelihoods were too flat (top pick ≈ 4% over 150 legal champions); sharpening the head with a fixed exponent (2.6) was a presentation decision and is documented as such.
 * The first trap threshold flagged too many mid picks; it was tightened to "likely AND expected win rate ≤ 46.2%".
 
@@ -99,3 +105,6 @@ python scripts/backtest.py       # walk-forward metrics
 | 2026-12-30 | AI coding agent (terminal workspace) | brief → data pipeline → engine → UI → automated QA → docs (this repo) |
 | 2026-12-30 | PyCharm Community 2025.3 | installed for the build; headless inspection could not finish in the 4 GB build sandbox (JVM OOM) — `.idea` run configs, interpreter and inspection profile committed for the IDE review pass |
 | 2026-12-30 | JetBrains Air / Junie | project guidelines and review prompts written to `.junie/guidelines.md`; review session to be run on the entrant's workstation |
+| 2026-12-30 | JetBrains Air (web) | signed in with GitHub `jackhyunwoo`; connected only `jackhyunwoo/drafttrap-fearless-radar` through the JetBrains Air GitHub App; environment `drafttrap-fearless-radar` created (screenshots 10–11) |
+| 2026-12-30 | JetBrains Air cloud task | not run: agent list returned HTTP 403 and the account has no JetBrains AI licence; Air individual cloud tasks require AI Pro / AI Ultimate / All Products Pack / dotUltimate (screenshot 12) |
+| 2026-12-30 | Junie CLI 26.12.2 (4327.12) | installed from the official installer in the build sandbox; reached the sign-in screen, but OAuth sign-in (same-machine browser loopback, or a code pasted into a live CLI session) could not be completed across the sandbox's per-step processes — no Junie session executed |
