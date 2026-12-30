@@ -1,0 +1,5 @@
+# DraftTrap — Python dependencies for rebuilding the knowledge pack / QA (the web app itself has none)
+zstandard>=0.26
+numpy>=2.0
+scikit-learn>=1.5
+playwright>=1.50   # only for scripts/qa.py and scripts/backtest.py (headless Chromium)

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DraftTrap — Fearless Counter-Radar</title>
+  <meta name="description" content="DraftTrap predicts an opponent's next Fearless-draft pick, flags trap picks, and recommends counters from GRID pro match data.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 2 30 9v14L16 30 2 23V9L16 2Z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M10 11h9a5 5 0 0 1 0 10h-9V11Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><defs><linearGradient id="lg" x1="0" x2="1"><stop stop-color="#4cc2ff"/><stop offset="1" stop-color="#ff5470"/></linearGradient></defs></svg>
+      </div>
+      <div>
+        <div class="brand-name">DRAFT<span>TRAP</span></div>
+        <div class="brand-sub">FEARLESS COUNTER-RADAR · CLOUD9 × JETBRAINS · SKY'S THE LIMIT 2026</div>
+      </div>
+    </div>
+    <div class="top-stats" id="topStats"></div>
+  </header>
+
+  <section class="controlbar card">
+    <div class="ctrl-group">
+      <label class="ctrl-label" for="usTeam">OUR TEAM</label>
+      <select id="usTeam" class="select"></select>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">SIDE</span>
+      <div class="seg" id="sideSeg">
+        <button data-side="blue" class="seg-btn active">BLUE</button>
+        <button data-side="red" class="seg-btn">RED</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <label class="ctrl-label" for="oppTeam">OPPONENT</label>
+      <select id="oppTeam" class="select"></select>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">GAME</span>
+      <div class="seg" id="gameSeg">
+        <button data-g="1" class="seg-btn active">G1</button>
+        <button data-g="2" class="seg-btn">G2</button>
+        <button data-g="3" class="seg-btn">G3</button>
+        <button data-g="4" class="seg-btn">G4</button>
+        <button data-g="5" class="seg-btn">G5</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label" title="Blue-first = 2025 feeds; red-first = 2026 LCS/LEC feeds">DRAFT ORDER</span>
+      <div class="seg" id="orderSeg">
+        <button data-order="blue" class="seg-btn active" title="Blue bans and picks first (2025 feeds)">BLUE 1ST</button>
+        <button data-order="red" class="seg-btn" title="Red bans and picks first (2026 LCS/LEC feeds)">RED 1ST</button>
+      </div>
+    </div>
+    <div class="ctrl-group view-seg">
+      <div class="seg" id="viewSeg">
+        <button data-view="sim" class="seg-btn active">SIMULATOR</button>
+        <button data-view="replay" class="seg-btn">REPLAY</button>
+      </div>
+    </div>
+    <div class="ctrl-actions" id="simActions">
+      <button class="btn" id="btnSimToMe" title="Auto-draft until it is our turn again">SIM TO MY TURN</button>
+      <button class="btn" id="btnSimAll" title="Auto-draft the rest of the game">SIM DRAFT</button>
+      <button class="btn ghost" id="btnUndo">UNDO</button>
+      <button class="btn ghost" id="btnReset">RESET</button>
+    </div>
+  </section>
+
+  <main class="layout" id="simLayout">
+    <section class="card board-card" id="boardCard">
+      <div class="card-head">
+        <h2>DRAFT BOARD</h2>
+        <div class="head-note" id="boardNote"></div>
+      </div>
+      <div id="board"></div>
+      <div class="draft-status" id="draftStatus"></div>
+    </section>
+
+    <section class="card pool-card" id="poolCard">
+      <div class="card-head">
+        <h2>CHAMPION POOL</h2>
+        <div class="pool-tools">
+          <div class="role-filter" id="roleFilter"></div>
+          <input id="champSearch" class="search" type="text" placeholder="Search champion…" autocomplete="off">
+        </div>
+      </div>
+      <div class="pool-hint" id="poolHint"></div>
+      <div class="pool" id="pool"></div>
+    </section>
+
+    <aside class="radar" id="radar"></aside>
+  </main>
+
+  <main class="layout replay-layout hidden" id="replayLayout">
+    <section class="card board-card">
+      <div class="card-head"><h2>REPLAY — REAL GRID DRAFT</h2><div class="head-note" id="replayNote"></div></div>
+      <div class="replay-controls" id="replayControls"></div>
+      <div id="replayBoard"></div>
+    </section>
+    <section class="card replay-panel" id="replayPanel"></section>
+  </main>
+
+  <section class="card bottom" id="bottomCard">
+    <div class="tabs" id="tabs">
+      <button data-tab="dossier" class="tab active">SCOUTING DOSSIER</button>
+      <button data-tab="method" class="tab">METHODOLOGY</button>
+      <button data-tab="data" class="tab">DATA &amp; LICENSE</button>
+    </div>
+    <div class="tab-body" id="tabBody"></div>
+  </section>
+
+  <footer class="foot">
+    <span>DraftTrap · built by HW Dev for Cloud9 × JetBrains: Sky's The Limit 2026 (Category 2 — LoL Draft Management)</span>
+    <span>Data: GRID official esports data (aggregate statistics only — raw feeds are not redistributed)</span>
+  </footer>
+</div>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
